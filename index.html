@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Robot Telemetry Dashboard</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="dashboard-header">
+      <div>
+        <h1>ROBOT TELEMETRY</h1>
+        <p>Electric Vehicle Monitoring System</p>
+      </div>
+
+      <div class="connection-box">
+        <span id="connection-indicator" class="status-dot"></span>
+        <span id="connection-status">Łączenie z HiveMQ...</span>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <!-- NAPĘD -->
+      <section class="panel">
+        <h2>NAPĘD</h2>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <span>Prędkość</span>
+            <strong id="speed_kmh">--</strong>
+            <small>km/h</small>
+          </div>
+
+          <div class="metric">
+            <span>Obroty silnika</span>
+            <strong id="motor_rpm">--</strong>
+            <small>RPM</small>
+          </div>
+
+          <div class="metric">
+            <span>Moment obrotowy</span>
+            <strong id="torque_nm">--</strong>
+            <small>Nm</small>
+          </div>
+
+          <div class="metric">
+            <span>Moc</span>
+            <strong id="power_kw">--</strong>
+            <small>kW</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- BATERIA -->
+      <section class="panel">
+        <h2>BATERIA</h2>
+
+        <div class="soc-container">
+          <span>Stan naładowania (SOC)</span>
+          <strong id="soc_percent">--%</strong>
+          <div class="progress-bar">
+            <div id="soc-bar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <span>Napięcie</span>
+            <strong id="voltage_v">--</strong>
+            <small>V</small>
+          </div>
+
+          <div class="metric">
+            <span>Prąd</span>
+            <strong id="current_a">--</strong>
+            <small>A</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEROWANIE -->
+      <section class="panel">
+        <h2>STEROWANIE I POJAZD</h2>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <span>Przepustnica</span>
+            <strong id="throttle_percent">--</strong>
+            <small>%</small>
+          </div>
+
+          <div class="metric">
+            <span>Hamulec</span>
+            <strong id="brake_percent">--</strong>
+            <small>%</small>
+          </div>
+
+          <div class="metric">
+            <span>Dystans</span>
+            <strong id="distance_km">--</strong>
+            <small>km</small>
+          </div>
+
+          <div class="metric">
+            <span>Napęd</span>
+            <strong id="drive_enabled">--</strong>
+            <small>Stan napędu</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- ENERGIA -->
+      <section class="panel">
+        <h2>ENERGIA</h2>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <span>Dostępność danych</span>
+            <strong id="energy_available">--</strong>
+            <small>Status</small>
+          </div>
+
+          <div class="metric">
+            <span>Zużycie energii</span>
+            <strong id="consumption_kwh_per_100km">--</strong>
+            <small>kWh/100 km</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEMPERATURY -->
+      <section class="panel">
+        <h2>TEMPERATURY</h2>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <span>Silnik</span>
+            <strong id="motor_c">--</strong>
+            <small>°C</small>
+          </div>
+
+          <div class="metric">
+            <span>Inwerter</span>
+            <strong id="inverter_c">--</strong>
+            <small>°C</small>
+          </div>
+
+          <div class="metric">
+            <span>Temperatura zewnętrzna</span>
+            <strong id="external_c">--</strong>
+            <small>°C</small>
+          </div>
+
+          <div class="metric">
+            <span>Temperatura wewnętrzna</span>
+            <strong id="internal_c">--</strong>
+            <small>°C</small>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="dashboard-footer">
+      <span>Ostatnia aktualizacja: </span>
+      <span id="last-update">Oczekiwanie na dane...</span>
+    </footer>
+
+    <!-- MQTT.js -->
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+
+    <!-- Nasza aplikacja -->
+    <script src="app.js"></script>
+  </body>
+</html>
